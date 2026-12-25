@@ -1,0 +1,116 @@
+<nav class="sidebar fixed left-0 bottom-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border-r dark:border-gray-700/50 border-[#88d889]/50 z-40 pt-8 px-2 hover:shadow-lg overflow-visible w-16 hover:w-[240px] transition-all duration-300">
+    <ul class="space-y-6">
+      <li>
+        <a href="/" class="hover:text-[#88d889] transition-colors group flex items-center">
+          <i class="fa-solid fa-house h-6 w-6 flex-shrink-0 stroke-gray-800 dark:stroke-white mt-[5px] ml-[4px]" viewBox="0 0 24 24" fill="none"></i>
+          <span class="nav-text ml-3 whitespace-nowrap transition-all duration-300">Home</span>
+        </a>
+      </li>
+      <li>
+        <a href="/shop" class="hover:text-[#88d889] transition-colors group flex items-center">
+          <i class="fa-solid fa-store h-6 w-6 flex-shrink-0 stroke-gray-800 dark:stroke-white ml-1 mt-1" viewBox="0 0 24 24" fill="none"> </i>
+          <span class="nav-text ml-3 whitespace-nowrap transition-all duration-300 mt-[-4px]">Shop</span>
+        </a>
+      </li>
+      <li class="relative group/profile">
+        <a href="/profile" class="hover:text-[#88d889] transition-colors group flex items-center">
+          <i class="fa-solid fa-user h-6 w-6 flex-shrink-0 stroke-gray-800 dark:stroke-white ml-1 mt-1" viewBox="0 0 24 24" fill="none"> </i>
+          <span class="nav-text ml-3 whitespace-nowrap transition-all duration-300 mt-[-3px]">Profile</span>
+        </a>
+        <!-- Profile Dropdown -->
+        <div class="popup-alignment profile-popup bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-[#88d889]/20 dark:border-gray-700 p-6" style="width:180px;">
+          <!-- Profile Header -->
+          <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+            <div class="flex items-center">
+              {% include 'avatar.html' %}
+              <div class="ml-3 flex-1 min-w-0">
+                <h4 class="font-semibold text-gray-800 dark:text-white truncate">{{ g.account.username }}</h4>
+                <p class="text-sm text-gray-600 dark:text-gray-400 truncate max-w-full" title="{{ g.account.email }}"> {{ g.account.email }} </p>
+              </div>
+            </div>
+          </div>
+          <!-- Menu Items -->
+          <div class="py-2">
+            {% for path, icon, label in [
+              ('/edit-profile', 'user-pen', 'Edit Profile'),
+              ('/settings', 'sliders', 'Settings'),
+              ('/orders', 'box-open', 'Orders')
+            ] %}
+            <a href="{{ path }}" class="flex items-center px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+              <i aria-hidden="true" class="fa-solid fa-{{ icon }} fa-fw mr-3 text-gray-600 dark:text-gray-400"></i>
+              <span class="text-gray-800 dark:text-white">{{ label }}</span>
+            </a>
+            {% endfor %}
+            <div class="border-t border-gray-200 dark:border-gray-700 my-2"></div>
+            <form method="post" action="/logout">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="flex w-full items-center rounded-lg p-3 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-red-500">
+                <i aria-hidden="true" class="fa-solid fa-right-from-bracket fa-fw mr-3"></i>
+                <span>Logout</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </li>
+      <li class="relative group/eco">
+        <a href="/eco" class="hover:text-[#88d889] transition-colors group flex items-center">
+          <i class="fa-solid fa-leaf h-6 w-6 flex-shrink-0 stroke-gray-800 dark:stroke-white mt-[5px]" viewBox="0 0 24 24" fill="none"></i>
+          <span class="nav-text ml-3 whitespace-nowrap transition-all duration-300">Eco Tracker</span>
+        </a>
+        <div class="popup-alignment bg-white dark:bg-gray-800 rounded-xl shadow-lg p-5 w-64">
+          {% include 'eco_meter.html' %}
+          <p class="text-sm mt-2 text-center">One point per item sold, up to 100.</p>
+        </div>
+      </li>
+      <li>
+        <a href="/cart" class="hover:text-[#88d889] transition-colors group flex items-center">
+          <i class="fa-solid fa-cart-shopping h-6 w-6 flex-shrink-0 stroke-gray-800 dark:stroke-white mt-[5px]" viewBox="0 0 28 28" fill="none"></i>
+          <span class="nav-text ml-3 whitespace-nowrap transition-all duration-300">Shopping Cart</span>
+        </a>
+      </li>
+      <li>
+        <a href="/favourites" class="hover:text-[#88d889] transition-colors group flex items-center">
+          <i class="fa-solid fa-heart h-6 w-6 flex-shrink-0 stroke-gray-800 dark:stroke-white mt-[5px]" viewBox="0 0 28 28" fill="none"></i>
+          <span class="nav-text ml-3 whitespace-nowrap transition-all duration-300">Favourites</span>
+        </a>
+      </li>
+      <li class="relative group">
+        <a href="/sell" class="hover:text-[#88d889] transition-colors group flex items-center">
+          <i class="fa-solid fa-money-bills h-6 w-6 flex-shrink-0 stroke-gray-800 dark:stroke-white mt-[5px]"></i>
+          <span class="nav-text ml-3 whitespace-nowrap transition-all duration-300 mt-[-0.5px]">Sell</span>
+        </a>
+
+        <!-- Sell Dropdown -->
+        <div class="popup-alignment w-72 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 p-0">
+          <!-- Stats Section -->
+          <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+            <div class="text-center">
+              <p class="text-sm text-gray-600 dark:text-gray-400 mb-1">Total Products Sold</p>
+              <p class="text-2xl font-bold text-[#88d889]">{{ sold }}</p><p>{{ listed }} currently listed</p>
+            </div>
+          </div>
+
+          <!-- Options Grid -->
+          <div class="grid grid-cols-2 gap-3 p-4">
+            <a href="/sell-history" class="flex flex-col items-center p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-center group">
+              <i class="fa-solid fa-clock-rotate-left h-5 w-5 mb-2 text-gray-600 dark:text-gray-400 group-hover:text-[#88d889] transition-colors mt-[4px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="font-size: 18px;"></i>
+              <span class="text-sm font-medium text-gray-700 dark:text-gray-300 group-hover:text-[#88d889] transition-colors mb-[-20px]">View History</span>
+            </a>
+            <a href="/sell" class="flex flex-col items-center p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-center group">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mb-2 text-gray-600 dark:text-gray-400 group-hover:text-[#88d889] transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+              </svg>
+              <span class="text-sm font-medium text-gray-700 dark:text-gray-300 group-hover:text-[#88d889] transition-colors">New Listing</span>
+            </a>
+          </div>
+        </div>
+      </li>
+      <li class="relative group/flash">
+        <a href="/deals" class="hover:text-[#88d889] transition-colors group flex items-center">
+          <i class="fa-solid fa-bolt-lightning h-6 w-6 flex-shrink-0 stroke-gray-800 dark:stroke-white mt-[5px] ml-[8px]" viewBox="0 0 24 24" fill="none"></i>
+          <span class="nav-text ml-3 whitespace-nowrap transition-all duration-300">Deals</span>
+        </a>
+        <!-- Flash Sale Popup -->
+      </li>
+    </ul>
+  </nav>

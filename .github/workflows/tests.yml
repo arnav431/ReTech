@@ -1,0 +1,44 @@
+name: Marketplace tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: test_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: flask init-db && python compose_roles.py
+        env:
+          APP_ENV: development
+          DATABASE_URL: postgresql+psycopg://postgres:test_only@localhost/postgres
+          APP_DB_PASSWORD: restricted_test
+      - run: python -m unittest -v
+        env:
+          TEST_DATABASE_URL: postgresql+psycopg://retech_app:restricted_test@localhost/postgres
+  dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pip-audit
+      - run: python -m pip_audit -r requirements.txt --no-deps --disable-pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm audit
+      - run: npm run build
+      - run: git diff --exit-code -- src/scripts/style/site.css src/scripts/vendor

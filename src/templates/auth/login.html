@@ -5,24 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login - ReTech</title>
   <link rel="icon" href="/src/images/favicon.png">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/src/scripts/style/site.css">
+  <script defer src="/src/scripts/actions.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            'retech-green': '#88d889',
-          },
-          fontFamily: {
-            'poppins': ['Poppins', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="/src/scripts/vendor/fontawesome/css/all.min.css" />
+
   <style>
     .auth-card {
       backdrop-filter: blur(10px);
@@ -182,17 +169,18 @@
         </div>
 
         <form id="loginForm" class="space-y-6" method="POST" action="{{ url_for('login') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
           <!-- Username Input -->
           <div class="relative">
             <i class="fas fa-user input-icon"></i>
-            <input type="text" name="username" placeholder="Username" required class="form-input">
+            <input type="text" name="username" placeholder="Username or email" required class="form-input">
           </div>
 
           <!-- Password Input -->
           <div class="relative">
             <i class="fas fa-lock input-icon"></i>
             <input type="password" name="password" placeholder="Password" required class="form-input" id="passwordInput">
-            <button type="button" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300" onclick="togglePassword()">
+            <button type="button" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300" data-action="password">
               <i class="fas fa-eye" id="passwordToggleIcon"></i>
             </button>
           </div>
@@ -203,40 +191,18 @@
           </div>
           {% endif %}
 
-          <!-- Login Button -->
-          <button type="submit" class="w-full py-3 bg-retech-green text-white rounded-lg hover:bg-[#77c777] 
-                                   transform transition-all duration-200 hover:scale-[1.02] focus:ring-2 focus:ring-offset-2 
+          <button type="submit" class="w-full py-3 bg-retech-green text-white rounded-lg hover:bg-[#77c777]
+                                   transform transition-all duration-200 hover:scale-[1.02] focus:ring-2 focus:ring-offset-2
                                    focus:ring-retech-green focus:outline-none">
             Login
           </button>
 
-          <!-- Social Login -->
-          <div class="relative my-6">
-            <div class="absolute inset-0 flex items-center">
-              <div class="w-full border-t border-gray-300 dark:border-gray-700"></div>
-            </div>
-            <div class="relative flex justify-center text-sm">
-              <span class="px-2 bg-white dark:bg-gray-800 text-gray-500">Or continue with</span>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-4">
-            <button type="button" onclick="googleLogin()" class="flex items-center justify-center px-4 py-2 border border-gray-300 dark:border-gray-700 
-                                       rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-              <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" class="h-5 w-5 mr-2">
-              <span class="text-sm text-gray-800 dark:text-white">Google</span>
-            </button>
-            <button type="button" class="flex items-center justify-center px-4 py-2 border border-gray-300 dark:border-gray-700 
-                                       rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-              <i class="fab fa-github text-xl mr-2"></i>
-              <span class="text-sm text-gray-800 dark:text-white">GitHub</span>
-            </button>
-          </div>
         </form>
+        {% include 'auth/google.html' %}
 
         <!-- Sign Up Link -->
         <p class="text-center mt-8 text-sm text-gray-600 dark:text-gray-400">
-          Don't have an account? 
+          Don't have an account?
           <a href="/signup" class="text-retech-green hover:text-green-600 dark:hover:text-green-400 font-medium">
             Create account
           </a>
@@ -245,7 +211,7 @@
     </div>
   </main>
 
-    <script>
+    <script nonce="{{ g.csp_nonce }}">
       // Dark mode toggle
       const darkModeToggle = document.getElementById('darkModeToggle');
       const html = document.documentElement;
@@ -266,7 +232,7 @@
       function togglePassword() {
         const passwordInput = document.getElementById('passwordInput');
         const passwordToggleIcon = document.getElementById('passwordToggleIcon');
-        
+
         if (passwordInput.type === 'password') {
           passwordInput.type = 'text';
           passwordToggleIcon.classList.replace('fa-eye', 'fa-eye-slash');
@@ -290,51 +256,7 @@
         document.body.style.zoom = "89%";
       });
     </script>
-    <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyA76Zfz-sfKvUqeD_rCA_ZXzZiLpqnWbmc",
-      authDomain: "data-retech-80d38.firebaseapp.com",
-      databaseURL: "https://data-retech-80d38-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "data-retech-80d38",
-      storageBucket: "data-retech-80d38.firebasestorage.app",
-      messagingSenderId: "961286033741",
-      appId: "1:961286033741:web:755d1f83b08d2a07e2a704",
-      measurementId: "G-GBJLGTM2W4"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const provider = new GoogleAuthProvider();
-
-    async function googleLogin() {
-    try {
-      const result = await signInWithPopup(auth, provider);
-      const idToken = await result.user.getIdToken();
-
-      const res = await fetch("/auth/google", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ idToken })
-      });
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(data.error || "Login failed");
-      }
-
-      window.location.href = "/shop";
-
-    } catch (err) {
-      console.error("Google login failed:", err);
-      alert("Google login failed. Check console.");
-    }
-  }
-    window.googleLogin = googleLogin;
-  </script>
 
 </body>
 </html>

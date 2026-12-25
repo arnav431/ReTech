@@ -1,0 +1,7 @@
+{% set picture_url = url_for('profile_photo', v=photo.version) if photo and photo.version else (photo.google_url if photo else '') %}
+<span class="relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-[#88d889] bg-green-100 text-green-900 font-bold {{ 'w-20 h-20 text-2xl' if large_avatar else 'w-12 h-12' }}">
+  {{ g.account.username[:1]|upper }}
+  {% if picture_url %}
+    <img data-avatar src="{{ picture_url }}" referrerpolicy="no-referrer" alt="Profile picture" class="absolute inset-0 w-full h-full object-cover">
+  {% endif %}
+</span>

@@ -1,0 +1,19 @@
+{% set score = [sold, 100]|min %}
+<div class="flex flex-col items-center gap-2 text-center">
+  <div class="relative w-32 h-32">
+    <svg viewBox="0 0 120 120" class="!w-full !h-full -rotate-90" fill="none" stroke-width="10" aria-hidden="true">
+      <circle cx="60" cy="60" r="54" stroke="currentColor" class="text-green-100 dark:text-gray-700"/>
+      {% if score %}
+      <circle cx="60" cy="60" r="54" pathLength="100" stroke-dasharray="{{ score }} 100"
+              stroke="currentColor" class="text-green-600 dark:text-[#88d889]"/>
+      {% endif %}
+    </svg>
+    <div class="absolute inset-0 flex flex-col justify-center items-center">
+      <i class="fa-solid fa-leaf text-green-600 dark:text-[#88d889]" aria-hidden="true"></i>
+      <span class="text-sm font-medium">Eco Score<strong class="block text-3xl text-green-700 dark:text-[#88d889]">{{ score }}<span class="text-sm">/100</span></strong></span>
+    </div>
+  </div>
+  <p class="text-sm text-gray-600 dark:text-gray-300">
+    {% if sold or listed %}{{ sold }} {{ 'item' if sold == 1 else 'items' }} sold{% else %}No listings yet{% endif %}
+  </p>
+</div>

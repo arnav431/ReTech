@@ -4,20 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ReTech</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/src/scripts/style/site.css">
+  <script defer src="/src/scripts/actions.js"></script>
     <link rel="icon" href="/src/images/favicon.png">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        'custom-green': '#88d889',
-                    }
-                }
-            }
-        }
-    </script>
+
     <style>
         /* Hide scrollbar for Chrome, Safari and Opera */
         ::-webkit-scrollbar {
@@ -33,7 +23,7 @@
         .dot {
             font-family: Verdana, Geneva, Tahoma, sans-serif;
         }
-        
+
         .header-hidden {
             transform: translateY(-100%);
         }
@@ -130,8 +120,8 @@
             opacity: 1;
             z-index: 2;
         }
-        .swiper-button-next, 
-        .swiper-button-prev, 
+        .swiper-button-next,
+        .swiper-button-prev,
         .swiper-pagination {
             color: #88d889 !important;
         }
@@ -146,8 +136,8 @@
             font-weight: bold;
         }
     </style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="/src/scripts/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="/src/scripts/vendor/swiper.min.css" />
 </head>
 <body class="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-200">
     <div class="animated-bg">
@@ -172,7 +162,7 @@
             <a href="#" class="text-4xl font-bold text-gray-800 dark:text-white">
                 ReTech<span class="dot text-custom-green">.</span>
             </a>
-            
+
             <!-- Mobile buttons -->
             <div class="lg:hidden flex items-center space-x-4">
                 <button id="mobile-theme-toggle" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
@@ -187,7 +177,7 @@
                     <i class="fas fa-bars text-2xl"></i>
                 </button>
             </div>
-            
+
             <!-- Navigation -->
             <nav class="hidden lg:flex items-center space-x-8">
                 <a href="#home" class="text-lg text-gray-600 dark:text-gray-300 hover:text-custom-green dark:hover:text-custom-green transition-colors">Home</a>
@@ -196,7 +186,7 @@
                 <a href="#review" class="text-lg text-gray-600 dark:text-gray-300 hover:text-custom-green dark:hover:text-custom-green transition-colors">Review</a>
                 <a href="#contact" class="text-lg text-gray-600 dark:text-gray-300 hover:text-custom-green dark:hover:text-custom-green transition-colors">Contact</a>
             </nav>
-            
+
             <!-- Icons -->
             <div class="hidden lg:flex items-center space-x-6">
                 <button id="theme-toggle" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
@@ -209,7 +199,7 @@
                 </button>
             </div>
         </div>
-        
+
         <!-- Mobile Menu -->
         <div id="mobile-menu" class="lg:hidden fixed inset-0 bg-white/95 dark:bg-gray-800/95 backdrop-blur-md z-40 hidden">
             <div class="container mx-auto px-5 py-4">
@@ -359,7 +349,7 @@
                 </div>
                 <div class="text-center mt-12">
                     <a href="/shop" class="inline-flex items-center text-custom-green hover:text-custom-green/90 text-lg font-semibold group">
-                        View More 
+                        View More
                         <i class="fas fa-chevron-right ml-2 transition-transform group-hover:translate-x-1"></i>
                     </a>
                 </div>
@@ -611,12 +601,12 @@
                         <form class="space-y-6 bg-white/80 dark:bg-gray-800/80 p-8 rounded-2xl backdrop-blur-sm border-2 border-custom-green/20 max-w-md mx-auto">
                             <div>
                                 <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Name</label>
-                                <input required type="text" id="name" name="name" 
+                                <input required type="text" id="name" name="name"
                                     class="w-full px-4 py-2 rounded-lg border-2 border-gray-200 dark:border-gray-700 focus:border-custom-green dark:focus:border-custom-green bg-white dark:bg-gray-900 text-gray-800 dark:text-white">
                             </div>
                             <div>
                                 <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email</label>
-                                <input required type="email" id="email" name="email" 
+                                <input required type="email" id="email" name="email"
                                     class="w-full px-4 py-2 rounded-lg border-2 border-gray-200 dark:border-gray-700 focus:border-custom-green dark:focus:border-custom-green bg-white dark:bg-gray-900 text-gray-800 dark:text-white">
                             </div>
                             <div>
@@ -624,7 +614,7 @@
                                 <textarea required id="message" name="message" rows="4"
                                     class="w-full px-4 py-2 rounded-lg border-2 border-gray-200 dark:border-gray-700 focus:border-custom-green dark:focus:border-custom-green bg-white dark:bg-gray-900 text-gray-800 dark:text-white"></textarea>
                             </div>
-                            <button type="submit" 
+                            <button type="submit"
                                 class="w-full bg-custom-green hover:bg-custom-green/90 text-white font-medium py-2 px-4 rounded-lg transition-colors">
                                 Submit
                             </button>
@@ -642,11 +632,11 @@
             <div class="flex flex-col md:flex-row justify-between items-center mb-6">
                 <div class="flex items-center mb-4 md:mb-0">
                     <div class="relative w-16 h-16 bg-black rounded-lg overflow-hidden group transition-transform duration-300 hover:scale-125">
-                        <img src="../../src/images/HackWolf.png" 
-                            alt="Wolf Logo" 
+                        <img src="../../src/images/HackWolf.png"
+                            alt="Wolf Logo"
                             class="w-[200%] h-[200%] object-contain absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 group-hover:opacity-0 transition-all duration-300">
-                        <img src="../../src/images/HackWolf.gif" 
-                            alt="Wolf Animation" 
+                        <img src="../../src/images/HackWolf.gif"
+                            alt="Wolf Animation"
                             class="w-[200%] h-[200%] object-contain absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-all duration-300">
                     </div>
                     <div class="h-12 w-px bg-custom-green mx-3"></div>
@@ -671,8 +661,8 @@
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
-    <script>
+    <script src="/src/scripts/vendor/swiper.min.js"></script>
+    <script nonce="{{ g.csp_nonce }}">
         // Initialize Swiper
         var swiper = new Swiper(".mySwiper", {
             loop: true,
@@ -702,7 +692,7 @@
         });
     </script>
 
-    <script>
+    <script nonce="{{ g.csp_nonce }}">
         // Mobile menu toggle
         const menuBtn = document.getElementById('menu-btn');
         const closeBtn = document.getElementById('close-menu');
@@ -724,7 +714,7 @@
         });
     </script>
 
-    <script>
+    <script nonce="{{ g.csp_nonce }}">
         // Header scroll effect
         const header = document.querySelector('header');
         let lastScroll = 0;
@@ -733,7 +723,7 @@
 
         window.addEventListener('scroll', () => {
             const currentScroll = window.pageYOffset;
-            
+
             // Show header only after scrolling past home section
             if (currentScroll > homeSectionBottom - 100) {
                 header.classList.remove('header-hidden');
@@ -742,7 +732,7 @@
                 header.classList.add('header-hidden');
                 header.classList.remove('shadow-md');
             }
-            
+
             lastScroll = currentScroll;
         });
 
@@ -767,7 +757,7 @@
         const html = document.documentElement;
 
         // Check for saved theme preference
-        if (localStorage.getItem('theme') === 'dark' || 
+        if (localStorage.getItem('theme') === 'dark' ||
             (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             html.classList.add('dark');
         }
@@ -775,7 +765,7 @@
         // Theme toggle functionality
         themeToggle.addEventListener('click', () => {
             html.classList.toggle('dark');
-            
+
             // Update localStorage
             if (html.classList.contains('dark')) {
                 localStorage.setItem('theme', 'dark');
@@ -785,7 +775,7 @@
         });
     </script>
 
-    <script>
+    <script nonce="{{ g.csp_nonce }}">
         // Reviews vertical loop
         document.addEventListener('DOMContentLoaded', function() {
             const wrapper = document.querySelector(".review-wrapper");
@@ -796,7 +786,7 @@
 
             function moveSlider() {
                 if (isPaused) return;
-                
+
                 currentIndex++;
                 const reviewHeight = reviews[0].offsetHeight + 24; // Review height + margin (space-y-6 = 1.5rem = 24px)
                 wrapper.style.transition = "transform 0.5s ease-in-out";

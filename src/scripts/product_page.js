@@ -9,7 +9,17 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 
   // Set fields
-  document.getElementById('product-image').src = product.image || '/src/images/default-product.png';
+  const hero = document.getElementById('product-image');
+  hero.src = product.image || '/src/images/default-product.png';
+  hero.alt = product.name || 'Device';
+  const thumbnails = document.querySelectorAll('#product-gallery button');
+  thumbnails.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      hero.src = button.querySelector('img').src;
+      hero.alt = product.name + ', photo ' + (index + 1);
+      thumbnails.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    });
+  });
   document.getElementById('product-name').textContent = product.name || '';
   document.getElementById('product-brand').textContent = product.brand || '';
   document.getElementById('product-price').textContent = product.price ? `₹${product.price}` : '';
@@ -33,18 +43,28 @@ window.addEventListener('DOMContentLoaded', function() {
   }
 
   // Description
-  document.getElementById('product-description').textContent = product.description || '';
+  const description = product.description || '';
+  const sections = description.split(/\r?\nSpecifications\r?\n/);
+  const rows = sections.length === 2 ? sections[1].trim().split(/\r?\n/) : [];
+  const formatted = rows.length && rows.every(row => /^- [^:]+: .+/.test(row));
+  document.getElementById('product-description').textContent = formatted ? sections[0] : description;
 
   // Specs
   const specsList = document.getElementById('product-specs');
-  if (product.specs && typeof product.specs === 'object') {
-    specsList.innerHTML = '';
-    Object.entries(product.specs).forEach(([key, value]) => {
-      if (value) {
-        const li = document.createElement('li');
-        li.textContent = `${key.charAt(0).toUpperCase() + key.slice(1)}: ${value}`;
-        specsList.appendChild(li);
-      }
-    });
+  const specs = new Map();
+  if (formatted) {
+    for (const row of rows) {
+      const key = row.slice(2, row.indexOf(':'));
+      specs.set(key.toLowerCase(), row.slice(2));
+    }
+  }
+  for (const [key, value] of Object.entries(product.specs || {})) {
+    if (value) specs.set(key.toLowerCase(), `${key.charAt(0).toUpperCase() + key.slice(1)}: ${value}`);
+  }
+  specsList.replaceChildren();
+  for (const text of specs.values()) {
+    const li = document.createElement('li');
+    li.textContent = text;
+    specsList.appendChild(li);
   }
 });

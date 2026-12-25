@@ -1,0 +1,74 @@
+{% extends 'shop_layout.html' %}
+{% set title = {'edit-profile':'Edit Profile', 'settings':'Settings', 'orders':'Orders'}[page] %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+{% set action = 'inline-flex rounded-lg px-5 py-2 font-semibold bg-[#88d889] hover:bg-[#78c879] text-gray-900' %}
+<h2 class="text-2xl font-bold mb-5">{{ title }}</h2>
+<section class="max-w-2xl rounded-lg border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 space-y-5">
+  {% if error %}<p role="alert" class="text-red-500">{{ error }}</p>{% endif %}
+  {% if request.method == 'GET' and request.args.get('updated') and page != 'orders' %}
+    <p role="status" class="text-green-700 dark:text-green-300">{{ 'Profile saved.' if page == 'edit-profile' else 'Other sessions signed out.' }}</p>
+  {% endif %}
+  {% if page == 'edit-profile' %}
+    <form method="post" action="/edit-profile" enctype="multipart/form-data" class="space-y-5">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="flex flex-wrap items-center gap-4">
+        {% with large_avatar=true %}{% include 'avatar.html' %}{% endwith %}
+        <div class="min-w-0 space-y-2">
+          <label class="block font-semibold">Profile picture
+            <input type="file" name="picture" accept="image/jpeg,image/png,image/webp" aria-describedby="picture-hint" class="block mt-2 w-full text-sm file:rounded-lg file:border-0 file:bg-[#88d889] file:px-4 file:py-2 file:mr-3 file:cursor-pointer">
+          </label>
+          <p id="picture-hint" class="text-sm text-gray-600 dark:text-gray-300">JPG, PNG or WebP up to 5 MB and 16 MP. Cropped to a square.</p>
+          {% if photo and photo.version %}
+            <label class="block text-sm"><input type="checkbox" name="remove_photo"> {{ 'Restore Google picture' if photo.google_url else 'Remove uploaded picture' }}</label>
+          {% elif photo and photo.google_url %}
+            <p class="text-sm">Using your Google picture</p>
+          {% endif %}
+        </div>
+      </div>
+      <label class="block font-semibold">Username
+        <input class="block w-full mt-2 border rounded-lg p-3 dark:bg-gray-900 dark:border-gray-600" name="username" value="{{ request.form.get('username', g.account.username) }}" autocomplete="username" required minlength="2" maxlength="60">
+      </label>
+      <p class="text-sm break-words">Verified email · {{ g.account.email }}</p>
+      <fieldset class="border-t dark:border-gray-700 pt-4 space-y-4">
+        <legend class="font-semibold pr-3">Contact details</legend>
+        <p class="text-sm text-gray-600 dark:text-gray-300">Optional and private. Clear a field and save to remove it.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {% for key, label, autocomplete, limit in [
+            ('phone', 'Phone number', 'tel', 30),
+            ('address', 'Street address', 'address-line1', 160),
+            ('address2', 'Apartment, suite or landmark', 'address-line2', 120),
+            ('city', 'City or town', 'address-level2', 80),
+            ('state', 'State or province', 'address-level1', 80),
+            ('postal_code', 'PIN or postal code', 'postal-code', 16),
+            ('country', 'Country', 'country-name', 80)
+          ] %}
+          <label class="block font-medium {% if loop.index <= 3 %}sm:col-span-2{% endif %}">{{ label }}
+            <input type="{{ 'tel' if key == 'phone' else 'text' }}" name="{{ key }}"
+                   autocomplete="{{ autocomplete }}" maxlength="{{ limit }}" value="{{ fields.get(key, '') }}"
+                   class="block w-full mt-2 border rounded-lg p-3 font-normal dark:bg-gray-900 dark:border-gray-600">
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <button class="{{ action }}">Save changes</button>
+    </form>
+  {% elif page == 'settings' %}
+    <div class="flex items-center justify-between gap-4 flex-wrap">
+      <h3 class="font-semibold">Appearance</h3>
+      <button class="{{ action }}" data-action="theme">Switch theme</button>
+    </div>
+    <form method="post" action="/settings" class="border-t pt-5 space-y-3">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <h3 class="font-semibold">Account security</h3>
+      <p>Stay signed in here and end your other ReTech sessions.</p>
+      <button class="{{ action }}">Sign out other devices</button>
+    </form>
+  {% else %}
+    <i class="fa-solid fa-box-open text-3xl text-green-700 dark:text-green-300" aria-hidden="true"></i>
+    <h3 class="font-semibold">No orders yet</h3>
+    <p>Checkout is currently unavailable. Items you save stay in your cart.</p>
+    <a class="{{ action }}" href="/cart">View cart</a>
+  {% endif %}
+</section>
+{% endblock %}

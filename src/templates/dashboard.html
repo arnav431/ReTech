@@ -1,0 +1,51 @@
+{% extends 'shop_layout.html' %}
+{% block title %}{{ pages[page] }}{% endblock %}
+{% block content %}
+{% set card = 'rounded-lg bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-700 p-5' %}
+{% set action = 'inline-flex items-center justify-center gap-2 rounded-lg bg-[#88d889] hover:bg-[#78c879] text-gray-900 font-semibold px-4 py-2 transition-colors' %}
+<div class="space-y-5">
+  <div class="flex items-center flex-wrap justify-between gap-3">
+    <h2 class="text-2xl font-bold">{{ pages[page] }}</h2>
+    {% if page in ['profile','sell-history','eco'] %}
+    <a class="{{ action }}" href="/sell"><i class="fa-solid fa-plus"></i>New listing</a>
+    {% endif %}
+  </div>
+{% if page=='profile' %}
+<a href="/edit-profile" aria-label="Edit profile picture">{% with large_avatar=true %}{% include 'avatar.html' %}{% endwith %}</a>
+<p class="break-words text-gray-600 dark:text-gray-300">{{ g.account.username }} · {{ g.account.email }}</p>
+<p class="text-sm text-green-700 dark:text-green-300">Email verified by Firebase</p>
+{% endif %}
+{% if page in ['profile','sell-history','eco'] %}
+<section class="grid gap-4 sm:grid-cols-3 [&_strong]:block [&_strong]:text-3xl [&_strong]:mt-2 [&_strong]:text-green-700 dark:[&_strong]:text-[#88d889]">
+<div class="{{ card }} flex flex-col justify-center text-center">Currently listed<strong>{{ listed }}</strong></div>
+<div class="{{ card }} flex flex-col justify-center text-center">Products sold<strong>{{ sold }}</strong></div>
+<div class="{{ card }}">{% include 'eco_meter.html' %}</div>
+</section>
+<p class="break-words text-gray-600 dark:text-gray-300">Each item you mark sold earns one reuse point, up to 100 points. Sales are seller-reported. ReTech does not measure emissions or recycling.</p>
+<h3 class="text-lg font-bold">{{ 'Resale history' if page=='eco' else 'Your listings' }}</h3>
+{% endif %}
+{% for item,date in rows %}
+<article class="{{ card }} flex items-center flex-wrap gap-5">
+<img class="w-20 h-20 object-contain rounded-lg bg-white p-1" src="{{ item.details.image }}" alt="">
+<div class="flex-1 min-w-[120px] break-words">{% if date %}<strong>{{ item.details.name }}</strong><small class="block mt-1 text-gray-600 dark:text-gray-300">Marked sold · {{ date.strftime('%d %b %Y') }}</small>
+{% else %}<a class="font-semibold hover:underline" href="/product/{{ item.id }}">{{ item.details.name }}</a><small class="block mt-1 text-gray-600 dark:text-gray-300">{{ item.details.condition }}</small>{% endif %}</div>
+{% if page=='deals' %}<s>₹{{ item.details.original_price }}</s>{% endif %}
+<strong>₹{{ '{:,.2f}'.format(item.price) }}</strong>
+{% if page in ['cart','favourites'] %}
+<form method="post" action="/api/saved/{{ page }}/{{ item.id }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="return" value="1">
+<button class="font-medium text-red-600 dark:text-red-400 hover:underline" name="remove" value="1">Remove</button></form>
+{% elif not date and page in ['profile','sell-history'] %}
+<a class="font-semibold hover:underline" href="{{ url_for('edit_listing', product_id=item.id) }}"><i class="fa-solid fa-pen"></i> Edit listing</a>
+<form method="post" action="/listings/{{ item.id }}/sold" data-confirm-sale>
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="{{ action }}">Mark sold</button></form>
+{% endif %}
+</article>
+{% else %}
+<div class="{{ card }} text-center space-y-4">{{ {'cart':'Your cart is empty. Add an item from the shop.', 'favourites':'Tap a heart in the shop to save an item here.', 'eco':'No sales recorded yet.', 'deals':'No discounted products available.'}.get(page,'You have no listings yet.') }}
+<p class="break-words text-gray-600 dark:text-gray-300"><a class="{{ action }}" href="/shop">Browse the shop →</a></p></div>
+{% endfor %}
+{% if page=='cart' and rows %}<h3 class="text-lg font-bold">Subtotal · ₹{{ '{:,.2f}'.format(total) }}</h3><p class="break-words text-gray-600 dark:text-gray-300">One of each item. Adding an item does not reserve it or place an order.</p>{% endif %}
+{% if page=='profile' %}<form action="/logout" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="{{ action }}">Log out</button></form>{% endif %}
+</div>
+{% endblock %}

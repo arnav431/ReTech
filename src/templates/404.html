@@ -5,19 +5,9 @@
   <link rel="icon" href="/src/images/favicon.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Page Not Found - ReTech</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            'retech-green': '#88d889',
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="/src/scripts/style/site.css">
+  <script defer src="/src/scripts/actions.js"></script>
+
   <style>
     .animated-bg {
       position: fixed;
@@ -119,7 +109,7 @@
     <div class="text-center space-y-8">
       <!-- 404 Text -->
       <h1 class="error-text text-9xl font-bold mb-4">404</h1>
-      
+
       <!-- Circuit Board SVG -->
       <div class="w-64 h-64 mx-auto relative">
         <svg viewBox="0 0 200 200" class="w-full h-full">
@@ -148,17 +138,17 @@
         <a href="/shop" class="px-6 py-3 bg-retech-green text-white rounded-lg hover:bg-retech-green/90 transition-colors">
           Go Shop
         </a>
-        <button onclick="history.back()" class="px-6 py-3 border border-retech-green text-retech-green rounded-lg hover:bg-retech-green/10 transition-colors">
+        <button data-action="back" class="px-6 py-3 border border-retech-green text-retech-green rounded-lg hover:bg-retech-green/10 transition-colors">
           Go Back
         </button>
       </div>
     </div>
   </main>
 
-  <script>
+  <script nonce="{{ g.csp_nonce }}">
     // Dark mode toggle
     const darkModeToggle = document.getElementById('darkModeToggle');
-    
+
     function toggleDarkMode() {
       document.documentElement.classList.toggle('dark');
       localStorage.setItem('darkMode', document.documentElement.classList.contains('dark') ? 'dark' : 'light');

@@ -1,0 +1,67 @@
+x-app: &app
+  build: .
+  read_only: true
+  tmpfs: ["/tmp"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  environment: &web_env
+    MFA_KEY: ${MFA_KEY:?Generate a persistent Fernet key}
+    TRUSTED_PROXY_CIDRS: 172.29.45.10/32
+    TRUSTED_HOSTS: ${TRUSTED_HOSTS:-}
+    FIREBASE_API_KEY: ${FIREBASE_API_KEY:-}
+    FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID:-}
+    FIREBASE_AUTH_DOMAIN: ${FIREBASE_AUTH_DOMAIN:-}
+    FIREBASE_APP_ID: ${FIREBASE_APP_ID:-}
+    APP_ENV: ${APP_ENV:-development}
+    SECRET_KEY: ${SECRET_KEY:?Generate a random secret}
+    DATABASE_URL: postgresql+psycopg://retech_app:${APP_DB_PASSWORD:?Use a distinct random hex password}@db/retech
+  depends_on:
+    init:
+      condition: service_completed_successfully
+  restart: unless-stopped
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: retech
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U retech"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  init:
+    <<: *app
+    restart: "no"
+    environment:
+      <<: *web_env
+      DATABASE_URL: postgresql+psycopg://retech:${POSTGRES_PASSWORD:?Use a random hex password}@db/retech
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+    command: ["sh","-ec","flask init-db && python compose_roles.py"]
+    depends_on:
+      db:
+        condition: service_healthy
+  web1: *app
+  web2: *app
+  proxy:
+    networks:
+      default:
+        ipv4_address: 172.29.45.10
+    image: nginx:stable-alpine
+    depends_on: [web1, web2]
+    restart: unless-stopped
+    ports: ["127.0.0.1:8080:80"]
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+volumes:
+  pgdata:
+
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.29.45.0/24

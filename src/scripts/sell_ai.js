@@ -1,61 +1,63 @@
-// AI Generate Device Specs (AJAX)
-document.addEventListener('DOMContentLoaded', function() {
-  const aiBtn = document.querySelector('button:has(.fa-wand-magic-sparkles)');
-  const descriptionBox = document.querySelector('textarea');
-  const form = document.querySelector('form');
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.querySelector('#listing');
+  const box = form.elements.description;
+  const status = document.querySelector('#draft-status');
+  const ai = document.querySelector('#ai-draft');
+  const basic = document.querySelector('#basic-draft');
 
-  aiBtn?.addEventListener('click', async function() {
-    // Collect form data
+  function details() {
     const data = {};
-    form.querySelectorAll('input, select, textarea').forEach(el => {
-      if (el.type === 'radio' && !el.checked) return;
-      if (el.name) data[el.name] = el.value;
-    });
-    // Ensure expected_price is always included and as number
-    if (form.querySelector('[name="expected_price"]')) {
-      data.expected_price = parseFloat(form.querySelector('[name="expected_price"]').value || 0);
+    for (const key of ['brand', 'model', 'category', 'storage', 'color', 'condition']) {
+      const field = form.elements[key];
+      if (/^(?:other|none|null|n\/a|unknown|not applicable|not available|not specified|undefined)?$/i.test(field.value.trim())) continue;
+      data[key] = (field.selectedOptions?.[0]?.text || field.value).trim();
     }
-    // Also collect original_price
-    if (form.querySelector('[name="original_price"]')) {
-      data.original_price = parseFloat(form.querySelector('[name="original_price"]').value || 0);
+    if (!data.model) {
+      status.textContent = 'Enter the device model first.';
+      form.elements.model.focus();
+      return;
     }
-    // Fallbacks for unnamed fields (by order in form)
-    const fallbackMap = [
-      'category','brand','model','condition','color','storage','description','device_age'
-    ];
-    let i = 0;
-    for (const el of form.querySelectorAll('select, input[type=text], textarea, input[type=range]')) {
-      if (!el.name && fallbackMap[i]) data[fallbackMap[i++]] = el.value;
-    }
-    // Send to backend
-    aiBtn.disabled = true;
-    aiBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating...';
+    if (box.value.trim() && !confirm('Replace the current description?')) return;
+    return data;
+  }
+
+  basic.addEventListener('click', () => {
+    const data = details();
+    if (!data) return;
+    const name = [data.brand, data.model].filter(Boolean).join(' ');
+    const extras = ['category', 'storage', 'color', 'condition']
+      .filter(key => data[key])
+      .map(key => key[0].toUpperCase() + key.slice(1) + ': ' + data[key]);
+    box.value = [name, ...extras].join('\n');
+    status.textContent = 'Basic draft created from your details. No AI used.';
+  });
+
+  ai.addEventListener('click', async () => {
+    const data = details();
+    if (!data) return;
+    const previous = box.value;
+    ai.disabled = basic.disabled = true;
+    status.textContent = 'Generating description…';
     try {
-      const res = await fetch('/api/generate-specs', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        credentials: 'include',
-        body: JSON.stringify(data)
+      const response = await apiFetch('/api/generate-specs', {
+        method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)
       });
-
-      const contentType = res.headers.get('content-type') || '';
-      if (res.status === 401) {
-        throw new Error('Please log in to use AI generate.');
+      const result = await response.json();
+      if (!response.ok || !result.description) {
+        status.textContent = result.message || 'Could not generate a description.';
+        return;
       }
-      if (!contentType.includes('application/json')) {
-        throw new Error('Unexpected response from server.');
+      if (previous !== box.value) {
+        status.textContent = 'Your edits have been kept. Generate again to replace them.';
+        return;
       }
-
-      const result = await res.json();
-      if (result.status === 'success') {
-        descriptionBox.value = result.description;
-      } else {
-        alert(result.message || 'Failed to generate specs.');
-      }
-    } catch(e) {
-      alert('Error: ' + e.message);
+      box.value = result.description;
+      box.rows = Math.min(20, result.description.split('\n').length + 3);
+      status.textContent = 'AI draft ready. Verify specs against your exact model and region before publishing.';
+    } catch {
+      status.textContent = 'Unable to reach the generator. Try a basic draft.';
+    } finally {
+      ai.disabled = basic.disabled = false;
     }
-    aiBtn.disabled = false;
-    aiBtn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> AI Generate';
   });
 });

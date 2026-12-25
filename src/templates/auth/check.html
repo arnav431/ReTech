@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account security · ReTech</title>
+  <link rel="stylesheet" href="/src/scripts/style/site.css">
+</head>
+<body class="bg-[#f5fff4] min-h-screen flex justify-center items-center p-5 text-gray-800">
+<main class="max-w-md w-full p-8 bg-white rounded-xl border shadow-sm space-y-5">
+  <h1 class="text-2xl font-bold">ReTech<span class="text-retech-green">.</span></h1>
+  {% if mode == 'email' %}
+    <h2 class="text-xl font-semibold">Check your inbox</h2>
+    <p>Open the verification link in the email from Firebase, then return here and sign in.</p>
+    <p class="text-sm text-gray-600">Check your spam folder. To request a fresh link, sign in again with your password.</p>
+  {% elif mode == 'mfa' %}
+    <p>Enter your authenticator code. If you lost access, your single-use recovery code disables the authenticator and signs out your other sessions.</p>
+  {% endif %}
+  {% if mode == 'mfa' %}
+  <form method="post" class="space-y-4">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="block">Verification code
+      <input required name="code" autocomplete="one-time-code" maxlength="32" class="mt-2 block p-3 w-full border rounded-lg">
+    </label>
+    {% if error %}<p role="alert" class="text-red-600">{{ error }}</p>{% endif %}
+    <button class="w-full bg-retech-green rounded-lg py-3 font-semibold">Verify</button>
+  </form>
+  {% endif %}
+  <a class="block text-center rounded-lg bg-retech-green py-3 font-semibold" href="/login">Back to login</a>
+</main>
+</body></html>

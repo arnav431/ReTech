@@ -1,0 +1,11 @@
+<div class="my-5 flex items-center gap-3 text-sm text-gray-500">
+  <hr class="flex-1">or<hr class="flex-1">
+</div>
+<button id="google-login" type="button" disabled
+  class="w-full flex items-center justify-center gap-3 py-3 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 font-medium disabled:opacity-60">
+  <img width="20" height="20" alt="" src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg">
+  Continue with Google
+</button>
+<p id="google-error" role="alert" class="mt-2 text-sm text-red-500"></p>
+<script id="firebase-config" type="application/json">{{ config.FIREBASE_WEB | tojson }}</script>
+<script type="module" src="/src/scripts/google-login.js"></script>

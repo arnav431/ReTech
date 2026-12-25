@@ -317,52 +317,175 @@
     {
       "id": "all",
       "name": "All Products",
-      "icon": "fa-th"
+      "icon": "fa-th",
+      "label": "All Products"
     },
     {
       "id": "desktop",
       "name": "Desktops",
-      "icon": "fa-desktop"
+      "icon": "fa-desktop",
+      "label": "Desktop"
     },
     {
       "id": "processor",
       "name": "Processors",
-      "icon": "fa-microchip"
+      "icon": "fa-microchip",
+      "label": "Processor (CPU)"
     },
     {
       "id": "motherboard",
       "name": "Motherboards",
-      "icon": "fa-server"
+      "icon": "fa-server",
+      "label": "Motherboard"
     },
     {
       "id": "cooling",
       "name": "Cooling",
-      "icon": "fa-snowflake"
+      "icon": "fa-snowflake",
+      "label": "Cooling"
     },
     {
       "id": "single-board-computer",
       "name": "Single Board",
-      "icon": "fa-microchip"
+      "icon": "fa-microchip",
+      "label": "Single-board computer"
     },
     {
       "id": "monitor",
       "name": "Monitors",
-      "icon": "fa-tv"
+      "icon": "fa-tv",
+      "label": "Monitor"
     },
     {
       "id": "memory",
       "name": "Memory",
-      "icon": "fa-memory"
+      "icon": "fa-memory",
+      "label": "RAM (Memory)"
     },
     {
       "id": "storage",
       "name": "Storage",
-      "icon": "fa-hdd"
+      "icon": "fa-hdd",
+      "label": "Storage (SSD / HDD)"
     },
     {
       "id": "graphics-card",
       "name": "Graphics Cards",
-      "icon": "fa-gamepad"
+      "icon": "fa-gamepad",
+      "label": "Graphics card (GPU)"
+    },
+    {
+      "id": "microprocessor",
+      "name": "Microprocessor",
+      "label": "Microprocessor",
+      "icon": "fa-microchip"
+    },
+    {
+      "id": "microcontroller",
+      "name": "Microcontroller",
+      "label": "Microcontroller",
+      "icon": "fa-microchip"
+    },
+    {
+      "id": "development-board",
+      "name": "Development board",
+      "label": "Development board",
+      "icon": "fa-microchip"
+    },
+    {
+      "id": "power-supply",
+      "name": "Power supply",
+      "label": "Power supply",
+      "icon": "fa-plug"
+    },
+    {
+      "id": "computer-case",
+      "name": "PC case",
+      "label": "PC case",
+      "icon": "fa-desktop"
+    },
+    {
+      "id": "networking",
+      "name": "Networking",
+      "label": "Networking",
+      "icon": "fa-wifi"
+    },
+    {
+      "id": "peripheral",
+      "name": "Peripheral",
+      "label": "Peripheral",
+      "icon": "fa-keyboard"
+    },
+    {
+      "id": "smartphone",
+      "name": "Smartphone",
+      "label": "Smartphone",
+      "icon": "fa-mobile-screen"
+    },
+    {
+      "id": "laptop",
+      "name": "Laptop",
+      "label": "Laptop",
+      "icon": "fa-laptop"
+    },
+    {
+      "id": "tablet",
+      "name": "Tablet",
+      "label": "Tablet",
+      "icon": "fa-tablet"
+    },
+    {
+      "id": "smartwatch",
+      "name": "Smartwatch",
+      "label": "Smartwatch",
+      "icon": "fa-clock"
+    },
+    {
+      "id": "camera",
+      "name": "Camera",
+      "label": "Camera",
+      "icon": "fa-camera"
+    },
+    {
+      "id": "other",
+      "name": "Other",
+      "label": "Other",
+      "icon": "fa-box"
     }
+  ],
+  "brands": [
+    "Acer",
+    "AMD",
+    "Apple",
+    "Arduino",
+    "ASRock",
+    "ASUS",
+    "Cooler Master",
+    "Corsair",
+    "Crucial",
+    "Dell",
+    "Espressif",
+    "Gigabyte",
+    "Google",
+    "G.Skill",
+    "HP",
+    "Intel",
+    "Kingston",
+    "Lenovo",
+    "LG",
+    "Logitech",
+    "MSI",
+    "NVIDIA",
+    "OnePlus",
+    "Qualcomm",
+    "Raspberry Pi",
+    "Samsung",
+    "Seagate",
+    "Sony",
+    "STMicroelectronics",
+    "Texas Instruments",
+    "Western Digital",
+    "Xiaomi",
+    "Other"
   ]
 }
