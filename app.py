@@ -95,12 +95,13 @@ def throttle(scope, identity, limit):
     statement = insert(RequestWindow).values(bucket=key, expires=expires, hits=1)
     statement = statement.on_conflict_do_update(
         index_elements=[RequestWindow.bucket], set_={"hits": RequestWindow.hits + 1},
-        where=RequestWindow.hits < limit)
+        where=RequestWindow.hits < limit).returning(RequestWindow.hits)
     with db.engine.begin() as connection:
-        allowed = connection.execute(statement).rowcount
+        # A blocked upsert returns no row. Driver rowcount can be -1 (unknown).
+        hits = connection.execute(statement).scalar_one_or_none()
         if secrets.randbelow(50) == 0:
             connection.execute(db.delete(RequestWindow).where(RequestWindow.expires <= now))
-    if not allowed:
+    if hits is None:
         abort(429)
 
 

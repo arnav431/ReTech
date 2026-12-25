@@ -311,11 +311,14 @@ class Marketplace(unittest.TestCase):
         from uuid import uuid4
         identity = uuid4().hex
         with app.app_context(), patch("app.time.time", return_value=1800000000) as clock:
-            throttle("test", identity, 1)
+            throttle("test", identity, 2)
+            throttle("test", identity, 2)
             with self.assertRaises(TooManyRequests):
-                throttle("test", identity, 1)
+                throttle("test", identity, 2)
+            with self.assertRaises(TooManyRequests):
+                throttle("test", identity, 2)
             clock.return_value += 60
-            throttle("test", identity, 1)
+            throttle("test", identity, 2)
 
     def test_email_required(self):
         from unittest.mock import patch
